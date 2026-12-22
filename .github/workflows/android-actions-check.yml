@@ -12,10 +12,17 @@ jobs:
         env:
           ANDROID_KEY_CONFIGURED: ${{ secrets.ANDROID_SIGNING_KEYSTORE_B64 != '' }}
           ANDROID_PASSWORD_CONFIGURED: ${{ secrets.ANDROID_SIGNING_STORE_PASSWORD != '' }}
+          LEGACY_KEY_CONFIGURED: ${{ secrets.AUTOCOMMUTE_KEYSTORE_B64 != '' }}
+          LEGACY_PASSWORD_CONFIGURED: ${{ secrets.AUTOCOMMUTE_KEYSTORE_PASSWORD != '' || secrets.AUTOCOMMUTE_KEYSTORE_PASS != '' || secrets.AUTOCOMMUTE_STORE_PASSWORD != '' || secrets.AUTOCOMMUTE_KEY_PASSWORD != '' || secrets.AUTOCOMMUTE_KEYSTORE_KEY_PASSWORD != '' || secrets.AUTOCOMMUTE_KEY_PASS != '' }}
         run: |
           printf 'GitHub-hosted runner started successfully.\n'
           if [[ "$ANDROID_KEY_CONFIGURED" == true && "$ANDROID_PASSWORD_CONFIGURED" == true ]]; then
             printf 'Android signing credentials are configured.\n'
           else
             printf 'Android signing credentials are not configured under the Android signing names.\n'
+          fi
+          if [[ "$LEGACY_KEY_CONFIGURED" == true ]]; then
+            printf 'The previous signing key binding is present.\n'
+          else
+            printf 'The previous signing key binding is absent.\n'
           fi

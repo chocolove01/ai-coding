@@ -1,0 +1,21 @@
+name: Android Actions readiness
+on:
+  push:
+    branches: [android-actions-check]
+permissions: {}
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check runner and signing configuration
+        env:
+          ANDROID_KEY_CONFIGURED: ${{ secrets.ANDROID_SIGNING_KEYSTORE_B64 != '' }}
+          ANDROID_PASSWORD_CONFIGURED: ${{ secrets.ANDROID_SIGNING_STORE_PASSWORD != '' }}
+        run: |
+          printf 'GitHub-hosted runner started successfully.\n'
+          if [[ "$ANDROID_KEY_CONFIGURED" == true && "$ANDROID_PASSWORD_CONFIGURED" == true ]]; then
+            printf 'Android signing credentials are configured.\n'
+          else
+            printf 'Android signing credentials are not configured under the Android signing names.\n'
+          fi
